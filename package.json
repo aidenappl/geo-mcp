@@ -1,0 +1,29 @@
+{
+  "name": "geo-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Geo (geo-api.appleby.cloud), appleby.cloud's self-hosted geocoding, autocomplete and IP lookup service.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "geo-mcp": "index.js"
+  },
+  "files": ["index.js", "routes.json", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "keywords": ["mcp", "geocoding", "autocomplete", "ip-geolocation", "model-context-protocol"],
+  "author": "Aiden Appleby",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidenappl/geo-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}
