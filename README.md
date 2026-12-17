@@ -34,7 +34,7 @@ route with its reason.
 
 | Env | |
 |---|---|
-| `GEO_API_TOKEN` | A `geo_pat_` personal token from geo-web. It drives the admin tools and acts as your account, with your roles. |
+| `GEO_API_TOKEN` | A `geo_pat_` personal token. Create one at [geo.appleby.cloud/tokens](https://geo.appleby.cloud/tokens) (New token; it needs a sign-in from the last 15 minutes, and the secret is shown once). It drives the admin tools and acts as your account, with your roles. |
 | `GEO_API_KEY` | Optional. A `geo_sk_` backend key for the lookup tools. Lookups count against that app's rate, caps and usage. |
 | `GEO_API_URL` | Default `https://geo-api.appleby.cloud`. |
 | `GEO_ORG`, `GEO_APP` | Default org and app. An app slug needs its org. |
