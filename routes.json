@@ -28,6 +28,8 @@
     "GET /auth/sso/login",
     "GET /auth/sso/providers",
     "GET /healthcheck",
+    "GET /openapi.json",
+    "GET /openapi.yaml",
     "GET /v1/autocomplete",
     "GET /v1/geocode",
     "GET /v1/geocode/structured",
@@ -45,6 +47,7 @@
     "POST /admin/v1/accounts",
     "POST /admin/v1/apps",
     "POST /admin/v1/apps/{app}/keys",
+    "POST /admin/v1/apps/{app}/playground",
     "POST /admin/v1/datasets/{source}/refresh",
     "POST /admin/v1/datasets/{source}/rollback",
     "POST /admin/v1/me/tokens",
@@ -59,5 +62,5 @@
     "POST /v1/ip/batch",
     "PUT /admin/v1/orgs/{org}/members/{account}"
   ],
-  "source": "aidenappl/geo-api@3e81e8debf1e"
+  "source": "aidenappl/geo-api@938ac6130b9c"
 }

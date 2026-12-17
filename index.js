@@ -693,6 +693,9 @@ export const SKIPS = {
     "GET /auth/sso/callback": "browser sign-in flow for geo-web: the identity provider's redirect back",
     "POST /auth/sso/backchannel-logout/{provider}": "called by the identity provider (Forta) to end sessions, never by an agent",
     "POST /auth/logout": "ends a geo-web browser session (cookie); personal tokens are revoked with geo_revoke_token",
+    "GET /openapi.json": "geo-api's OpenAPI document (its REST reference for geo-web's Docs tab and Postman), not an operation; an agent reads geo-api's docs, not this endpoint",
+    "GET /openapi.yaml": "the same OpenAPI document as YAML; see GET /openapi.json",
+    "POST /admin/v1/apps/{app}/playground": "geo-web's playground: runs one /v1 lookup as an app through an admin credential, audited per call and rate limited per person, for the dashboard. The lookup tools do the same with the app's GEO_API_KEY",
 };
 
 // runTool runs one tool with argument errors answered as tool errors.
