@@ -539,20 +539,20 @@ export const TOOLS = [
     // ---- Data ----
     {
         name: "geo_list_datasets", route: "GET /admin/v1/datasets", annotations: READ,
-        description: "The data behind lookups, per source (photon, places, geolite2, dbip): the live and previous versions, what is preparing (with any error), when upstream published it (age_seconds) and the attribution.",
+        description: "The data behind lookups, per source (photon, places, addresses, geolite2, dbip; addresses is the US house-number index built from TIGER and OpenAddresses): the live and previous versions, what is preparing (with any error), when upstream published it (age_seconds) and the attribution.",
         input: {},
         run: (_, { api }) => api("GET", "/admin/v1/datasets"),
     },
     {
         name: "geo_refresh_dataset", route: "POST /admin/v1/datasets/{source}/refresh", annotations: OUTWARD,
-        description: "Make a source due at the updater's next pass (within 5 minutes): it checks upstream and installs a newer version only if there is one. A Photon planet update downloads tens of GB. Platform admins only.",
-        input: { source: z.enum(["photon", "places", "geolite2", "dbip"]) },
+        description: "Make a source due at the updater's next pass (within 5 minutes): it checks upstream and installs a newer version only if there is one. A Photon planet update downloads tens of GB; a first addresses build downloads ~15 GB (TIGER and OpenAddresses) and takes hours. Platform admins only.",
+        input: { source: z.enum(["photon", "places", "addresses", "geolite2", "dbip"]) },
         run: (a, { api }) => api("POST", `/admin/v1/datasets/${seg(a.source)}/refresh`),
     },
     {
         name: "geo_rollback_dataset", route: "POST /admin/v1/datasets/{source}/rollback", annotations: { ...DESTRUCTIVE, idempotentHint: false },
         description: "Swap a source's live and previous versions: every app's answers change within 30 s. For a bad data update. ASK-FIRST: refuses unless confirm: true after the user approved it. Platform admins only.",
-        input: { source: z.enum(["photon", "places"]), confirm: z.boolean().optional().describe("Must be true: the user approved this rollback.") },
+        input: { source: z.enum(["photon", "places", "addresses"]), confirm: z.boolean().optional().describe("Must be true: the user approved this rollback.") },
         run: (a, { api }) => {
             if (a.confirm !== true) throw new ToolError("a rollback changes every app's answers: get the user's approval, then call again with confirm: true");
             return api("POST", `/admin/v1/datasets/${seg(a.source)}/rollback`);
