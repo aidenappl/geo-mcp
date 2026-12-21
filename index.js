@@ -385,7 +385,13 @@ export const TOOLS = [
             group_by: z.array(z.enum(["app", "key", "endpoint", "served_from", "origin", "engine", "key_type", "network"])).optional(),
         },
         run: (a, { api, cfg }) => {
-            const q = { org: a.org || cfg.org, app: a.app, key_id: a.key_id, from: a.from, to: a.to, granularity: a.granularity, group_by: a.group_by };
+            // geo-api scopes by the most specific of key_id, app, org (services.GetUsage) and resolves
+            // an app with AppFor(org, app): an app id must go alone, since a GEO_ORG default naming a
+            // different org would scope it away, and a slug needs its org (APL-852).
+            const q = { from: a.from, to: a.to, granularity: a.granularity, group_by: a.group_by };
+            if (a.key_id) q.key_id = a.key_id;
+            else if (a.app) Object.assign(q, appRef(a, cfg));
+            else q.org = a.org || cfg.org;
             if (!q.org && !q.app && !q.key_id) throw new ToolError("name an org, an app or a key_id (or set GEO_ORG)");
             return api("GET", "/admin/v1/usage", { query: q });
         },
