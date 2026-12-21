@@ -63,6 +63,7 @@ credential is missing answers an error naming it.
   - Read tools are exactly the `GET` routes plus `READ_ONLY_POSTS`, and every `DELETE` is destructive. The parity test checks this.
   - Open-world means the call reaches outside Geo. Only `geo_refresh_dataset` does: the updater then downloads from the data's upstream.
 - **No silent inputs.** Every argument is sent to geo-api, so don't add a parameter that the handler ignores. For example, `PATCH /admin/v1/overrides/{id}` changes only the answer and the note, so `geo_update_override` takes nothing else.
+- `geo_get_usage` scopes by the most specific of `key_id`, `app`, `org`, and sends only that one (with its org for an app slug). An app id goes without `org`: the `GEO_ORG` default naming another org would otherwise scope it away (APL-852).
 - An override takes the app's id (`app_id`). `geo_create_override` resolves an app slug to its id first, with `GET /admin/v1/apps/{app}?org=`.
 
 ## Parity

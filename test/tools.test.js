@@ -104,6 +104,19 @@ test("usage names what it reads", async () => {
     assert.deepEqual(plain(calls[0].o.query), { org: "trailblaze", granularity: "hour", group_by: ["endpoint", "served_from"] });
 });
 
+test("usage sends an app id alone and a slug with its org (APL-852)", async () => {
+    const id = "7a3f3948-7fd3-4fbe-854b-e2f6ca54c888";
+    const { calls, ctx } = fake();
+    await runTool(tool("geo_get_usage"), { app: id, from: "2026-12-18T00:00:00Z", granularity: "hour" }, ctx);
+    assert.deepEqual(plain(calls[0].o.query), { app: id, from: "2026-12-18T00:00:00Z", granularity: "hour" });
+    await runTool(tool("geo_get_usage"), { app: "atlas", org: "appleby" }, ctx);
+    assert.deepEqual(plain(calls[1].o.query), { app: "atlas", org: "appleby" });
+    await runTool(tool("geo_get_usage"), { key_id: "k1", app: "atlas" }, ctx);
+    assert.deepEqual(plain(calls[2].o.query), { key_id: "k1" });
+    const none = fake({ org: "", app: "" });
+    assert.match((await runTool(tool("geo_get_usage"), { app: "atlas" }, none.ctx)).error, /is a slug: pass org/);
+});
+
 test("path segments are escaped", async () => {
     const { calls, ctx } = fake();
     await runTool(tool("geo_resolve_miss"), { id: "a/b?c", status: "ignored" }, ctx);
